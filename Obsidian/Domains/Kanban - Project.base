@@ -1,0 +1,87 @@
+filters:
+  and:
+    - file.folder.contains("Kanban Notes")
+    - file.ext == "md"
+    - domain != ""
+    - status != "Archives"
+formulas:
+  all_domains: ([domain, related_domains].flat()).filter(!value.isEmpty()).unique()
+  note_link: file.asLink("Open")
+  status_group: if(status == "Unplanned", "0 - Unplanned", if(status == "Planned", "1 - Planned", if(status == "In Progress", "2 - In Progress", if(status == "In Review", "3 - In Review", if(status == "Done", "4 - Done", if(status == "Archives", "5 - Archives", "9 - Other"))))))
+properties:
+  file.name:
+    displayName: ID
+  formula.status_group:
+    displayName: Status
+  domain:
+    displayName: Domain
+  related_domains:
+    displayName: Related Domains
+  features:
+    displayName: Features
+  formula.all_domains:
+    displayName: Domain Filter
+  mvp:
+    displayName: MVP
+  Description:
+    displayName: Description
+  formula.note_link:
+    displayName: Note
+  Created:
+    displayName: Created
+  Done:
+    displayName: Done
+views:
+  - type: cards
+    name: Kanban View
+    groupBy:
+      property: formula.status_group
+      direction: ASC
+    order:
+      - file.name
+      - Description
+      - formula.note_link
+  - type: table
+    name: By Status
+    groupBy:
+      property: formula.status_group
+      direction: ASC
+    order:
+      - formula.status_group
+      - domain
+      - related_domains
+      - features
+      - file.name
+      - Description
+      - formula.note_link
+      - mvp
+      - Created
+      - Done
+    sort:
+      - property: domain
+        direction: DESC
+    columnSize:
+      note.related_domains: 187
+      note.features: 263
+      note.description: 385
+  - type: table
+    name: By Domain
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - domain
+      - related_domains
+      - features
+      - formula.status_group
+      - file.name
+      - Description
+      - mvp
+      - Created
+      - Done
+    sort:
+      - property: formula.status_group
+        direction: ASC
+    columnSize:
+      file.name: 81
+      note.mvp: 97

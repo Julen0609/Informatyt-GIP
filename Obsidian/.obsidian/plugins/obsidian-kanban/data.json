@@ -1,0 +1,18 @@
+{
+  "full-list-lane-width": true,
+  "metadata-keys": [
+    {
+      "metadataKey": "features",
+      "label": "Features:",
+      "shouldHideLabel": false,
+      "containsMarkdown": false
+    },
+    {
+      "metadataKey": "Description",
+      "label": "",
+      "shouldHideLabel": true,
+      "containsMarkdown": false
+    }
+  ],
+  "lane-width": 200
+}

@@ -1,0 +1,7 @@
+# FeedbackWidget v1.0.1
+
+## Changements
+- Ajout du support multi-projets via la prop optionnelle `projectIds?: string[]` (transmise à l'iframe ADS et aux requêtes vocales `/api/ai/voice-chat`).
+- Isolation des fonctions maîtresses ADS par `project_id` côté serveur (`ADS`) au lieu du seul `softwareName`.
+- Vérification d'appartenance client ↔ projet côté ADS (`projects.client_id`) pour `projectToken` et `projectIds` (retour `403` si un identifiant de projet n'appartient pas au client authentifié).
+

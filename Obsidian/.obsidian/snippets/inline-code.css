@@ -1,0 +1,7 @@
+/* Inline code — orange text, no background */
+.markdown-rendered code,
+.cm-inline-code {
+    color: #FF8C00;
+    background-color: transparent;
+    box-shadow: none;
+}

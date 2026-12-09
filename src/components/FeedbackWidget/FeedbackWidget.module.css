@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   ADS Feedback Widget — Lightweight Client Frame
+   ========================================================================== */
+
+.widgetContainer {
+  position: fixed;
+  z-index: 9999999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none; /* Let clicks pass through when collapsed */
+}
+
+/* Positioning Variants */
+.posBottomRight {
+  bottom: 24px;
+  right: 24px;
+  align-items: flex-end;
+}
+
+.posBottomLeft {
+  bottom: 24px;
+  left: 24px;
+  align-items: flex-start;
+}
+
+.posTopRight {
+  top: 24px;
+  right: 24px;
+  align-items: flex-end;
+}
+
+.posTopLeft {
+  top: 24px;
+  left: 24px;
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .posBottomRight {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+  }
+  .posBottomLeft {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    left: 16px;
+  }
+}
+
+/* Trigger Button */
+.triggerBtn {
+  pointer-events: auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.3s ease;
+  position: relative;
+  z-index: 2;
+  outline: none;
+}
+
+.triggerBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.6);
+}
+
+.triggerBtn:active {
+  transform: scale(0.95);
+}
+
+/* Floating Frame Panel */
+.framePanel {
+  pointer-events: auto;
+  width: min(500px, calc(100vw - 32px));
+  height: min(760px, calc(100vh - 100px));
+  background: #1a1a2e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), width 0.22s ease, height 0.22s ease;
+  transform-origin: bottom right;
+}
+
+.frameOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* NemesIA Chatbot Drawer Size */
+.framePanelNemesia {
+  width: min(500px, calc(100vw - 32px)) !important;
+  height: min(760px, calc(100vh - 100px)) !important;
+  transform-origin: bottom right !important;
+}
+
+/* Tester Large Modal Centered Size */
+.framePanelTesting {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(1140px, calc(100vw - 32px)) !important;
+  height: min(880px, calc(100vh - 48px)) !important;
+  max-height: 92vh !important;
+  border-radius: 20px !important;
+  transform-origin: center center !important;
+  z-index: 10000000 !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Tester Large Modal Backdrop */
+.testingBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9999998;
+  pointer-events: auto;
+  animation: backdropFade 0.2s ease-out;
+}
+
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Satellite ADS Button (Side Trigger in Tester Mode) */
+.satelliteAdsNotch {
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: -2px 3px 12px rgba(79, 70, 229, 0.5);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+  outline: none;
+}
+
+.satelliteAdsNotch:hover {
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: -3px 4px 16px rgba(99, 102, 241, 0.75);
+}
+
+.satelliteAdsNotch:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.satelliteAdsNotchActive {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%) !important;
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.8) !important;
+}
+
+/* Testing Mode Trigger Button Style */
+.triggerBtnTesting {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45) !important;
+  border-color: rgba(254, 202, 202, 0.4) !important;
+}
+
+.triggerBtnTesting:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.65) !important;
+}
+
+/* Localhost Floating Mode Switcher (Visible strictly on localhost) */
+.localhostFloatingBar {
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: auto;
+  user-select: none;
+  animation: fadeInPill 0.25s ease-out;
+}
+
+@keyframes fadeInPill {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.localhostPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.localhostLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #94a3b8;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.localhostPillBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  outline: none;
+}
+
+.localhostPillBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.localhostPillBtnActive {
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+}
+
+.localhostPillBtnActiveTester {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+}
+
+.localhostReloadBtn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.localhostReloadBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: rotate(45deg);
+}
+
+.localhostBypassBadge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  margin-left: 2px;
+}
+
+/* Header bar of the frame */
+.frameHeader {
+  height: 44px;
+  min-height: 44px;
+  background: #0b1120;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  user-select: none;
+}
+
+.frameHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.3px;
+}
+
+.frameHeaderBadge {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  background: rgba(59, 130, 246, 0.18);
+  color: #60a5fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: #64748b;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+}
+
+/* Iframe Host Body */
+.frameBody {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  width: 100%;
+  background: #090d16;
+  display: flex;
+  flex-direction: column;
+}
+
+.widgetIframe {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  flex: 1;
+  border: none;
+  display: block;
+}
+
+/* Configuration Missing Warning State */
+.configAlert {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #cbd5e1;
+  gap: 14px;
+}
+
+.alertIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alertTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+.alertMessage {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.alertCodeBox {
+  background: #020617;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #38bdf8;
+  text-align: left;
+  width: 100%;
+  white-space: pre-line;
+  word-break: break-all;
+}
+
+/* NemesIA In-App Toast */
+.toastNotification {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 99999999;
+  animation: toastFadeIn 0.25s ease-out;
+  pointer-events: auto;
+}
+
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Quick Voice Button & Unfolding Pill
+   ========================================================================== */
+
+.triggersRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* Chat Circle Wrapper with Integrated Voice Notch */
+.chatCircleWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+}
+
+/* Integrated semi-circular notch protruding on the left flank */
+.integratedVoiceNotch {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  border: 1px solid rgba(165, 180, 252, 0.45);
+  color: #e0e7ff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 2px;
+  cursor: pointer;
+  z-index: 1;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  outline: none;
+}
+
+.integratedVoiceNotch:hover {
+  transform: translateY(-50%) translateX(-2px);
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+  border-color: rgba(199, 210, 254, 0.85);
+  color: #ffffff;
+  box-shadow: -4px 4px 12px rgba(99, 102, 241, 0.5);
+}
+
+.integratedVoiceNotch:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+.voiceNotchIconWrap {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Unfolding Recording Pill - Compact & Minimal */
+.quickVoiceExpandedPill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  border-radius: 17px;
+  padding: 0 4px 0 5px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  gap: 8px;
+  animation: unfoldPill 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: right center;
+}
+
+@keyframes unfoldPill {
+  from {
+    opacity: 0;
+    transform: scaleX(0.6) translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1) translateX(0);
+  }
+}
+
+/* Cancel / Trash Button */
+.quickVoiceCancelBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  outline: none;
+  flex-shrink: 0;
+}
+
+.quickVoiceCancelBtn:hover {
+  background: #ef4444;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.quickVoiceCancelBtn:active {
+  transform: scale(0.92);
+}
+
+/* Center Area (Pulse dot & timer - essentials only) */
+.quickVoiceCenterArea {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.recordingPulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+  animation: pulseDot 1.2s infinite ease-in-out;
+  flex-shrink: 0;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.85); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0.6; }
+}
+
+.recordingTimerText {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 0.3px;
+}
+
+/* Send / Validate Button */
+.quickVoiceSendBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  border: none;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+  outline: none;
+  flex-shrink: 0;
+}
+
+.quickVoiceSendBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 3px 12px rgba(99, 102, 241, 0.55);
+}
+
+.quickVoiceSendBtn:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   Speaking Bubble Animation (Chat Circle Talk / Lip-Sync effect - Minimal)
+   ========================================================================== */
+
+.speakingTriggerBtn {
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #38bdf8 100%) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.processingTriggerBtn {
+  animation: processingPulse 0.75s infinite alternate ease-in-out !important;
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.7) !important;
+}
+
+@keyframes processingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Full-Page Vocal Cancellation Modal (Custom Inline React, strictly NO alert/confirm)
+   ========================================================================== */
+
+.fullPageModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 99999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: auto;
+  animation: modalFadeIn 0.18s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fullPageModalCard {
+  width: min(440px, calc(100vw - 32px));
+  background: #131b2e;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(239, 68, 68, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: modalCardPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalCardPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modalDangerIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  margin-bottom: 14px;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+.modalConfirmTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.2px;
+}
+
+.modalConfirmText {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0 0 22px 0;
+}
+
+.modalConfirmActions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.modalConfirmDeleteBtn {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: #ef4444;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  outline: none;
+}
+
+.modalConfirmDeleteBtn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.5);
+}
+
+.modalConfirmDeleteBtn:active {
+  transform: translateY(0);
+}
+
+.modalConfirmKeepBtn {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.modalConfirmKeepBtn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Testing Mode Frame & Backdrop
+   ========================================================================== */
+
+.framePanelNemesia {
+  width: min(500px, calc(100vw - 32px));
+  height: min(760px, calc(100vh - 100px));
+}
+
+.framePanelTesting {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  bottom: auto !important;
+  right: auto !important;
+  transform: translate(-50%, -50%) scale(0.96);
+  width: min(1180px, calc(100vw - 32px)) !important;
+  height: min(880px, calc(100vh - 48px)) !important;
+  max-height: 92vh !important;
+  border-radius: 18px !important;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.12) !important;
+  z-index: 100000001 !important;
+}
+
+.frameOpen.framePanelTesting {
+  transform: translate(-50%, -50%) scale(1) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.testingBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100000000;
+  pointer-events: auto;
+  animation: fadeInTestingBackdrop 0.2s ease forwards;
+}
+
+@keyframes fadeInTestingBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Satellite NemesIA Chatbot Notch on the Left Flank */
+.satelliteAdsNotch {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4338ca 0%, #3b82f6 100%);
+  border: 1px solid rgba(165, 180, 252, 0.5);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.satelliteAdsNotch:hover {
+  transform: translateY(-50%) translateX(-2px) scale(1.08);
+  background: linear-gradient(135deg, #4f46e5 0%, #60a5fa 100%);
+  box-shadow: -4px 4px 16px rgba(99, 102, 241, 0.6);
+}
+
+.satelliteAdsNotchActive {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-color: #a5b4fc;
+  box-shadow: 0 0 16px rgba(129, 140, 248, 0.7);
+}
+
+/* Tester Mode Trigger Button (Bug icon with red/orange gradient) */
+.triggerBtnTesting {
+  background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%) !important;
+  border-color: rgba(254, 202, 202, 0.4) !important;
+  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.45) !important;
+}
+
+.triggerBtnTesting:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.65) !important;
+}
+
+/* ==========================================================================
+   V1.1.0 : Design 2 (Orbe Neural) + Dynamic Notch (Proximité / Load / Speak / Confirm)
+   ========================================================================== */
+
+.neuralOrbOuter {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: conic-gradient(from 0deg, #6366f1, #a855f7, #06b6d4, #6366f1);
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.42), 0 0 18px rgba(56, 189, 248, 0.25);
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 3;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+  outline: none;
+}
+
+.neuralOrbOuter:hover {
+  transform: scale(1.07);
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.55), 0 0 24px rgba(56, 189, 248, 0.35);
+}
+
+.neuralOrbOuter:active {
+  transform: scale(0.95);
+}
+
+.neuralOrbInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #1e1b4b 0%, #090d1a 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e0e7ff;
+  position: relative;
+}
+
+.neuralOrbStatus {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #090d1a;
+  box-shadow: 0 0 8px #22d3ee;
+}
+
+/* Dynamic Notch Container (positioned to the left of the Neural Orb) */
+.dynamicNotchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transform-origin: right center;
+  z-index: 2;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.notchHidden {
+  opacity: 0;
+  transform: translateX(36px) scale(0.42);
+  pointer-events: none;
+}
+
+.notchVisible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+/* State 1: Satellite Mic Button (Design 2) */
+.satelliteMicBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(12px);
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.38);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.satelliteMicBtn:hover {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.7);
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+}
+
+.satelliteMicBtn:active {
+  transform: scale(0.94);
+}
+
+/* State 2: Stylized AI Thinking / Loading Pill (L9: Quantum Double-Orbit Core) */
+.aiLoadingPill {
+  width: 44px;
+  height: 38px;
+  padding: 0;
+  border-radius: 9999px;
+  background: rgba(11, 17, 32, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5), 0 0 16px rgba(99, 102, 241, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  animation: notchMorphIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.aiLoadingAtom {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aiLoadingRingA,
+.aiLoadingRingB {
+  position: absolute;
+  inset: 2px;
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+}
+
+.aiLoadingRingA {
+  border-top-color: #38bdf8;
+  border-bottom-color: rgba(56, 189, 248, 0.25);
+  animation: atomSpinA 1.3s linear infinite;
+}
+
+.aiLoadingRingB {
+  border-left-color: #c084fc;
+  border-right-color: rgba(192, 132, 252, 0.25);
+  animation: atomSpinB 1.6s linear infinite;
+}
+
+.aiLoadingCore {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #f8fafc;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+@keyframes atomSpinA {
+  from {
+    transform: rotateX(62deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateZ(360deg);
+  }
+}
+
+@keyframes atomSpinB {
+  from {
+    transform: rotateY(62deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(62deg) rotateZ(0deg);
+  }
+}
+
+/* State 3: Design 4 Voice-Reactive Equalizer Pill (when AI is speaking) */
+.aiSpeakingEqPill {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: rgba(11, 17, 32, 0.95);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 10px 28px rgba(2, 6, 23, 0.5), 0 0 18px rgba(56, 189, 248, 0.28);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  animation: notchMorphIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.aiSpeakingBar {
+  width: 3.5px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38bdf8 0%, #818cf8 60%, #c084fc 100%);
+  transform-origin: center center;
+  transition: transform 0.06s linear;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+/* State 4: Expanded Guard-Rail Confirmation Card inside the Notch */
+.confirmNotchCard {
+  width: 340px;
+  max-width: calc(100vw - 110px);
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid rgba(245, 158, 11, 0.58);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 22px rgba(245, 158, 11, 0.16);
+  backdrop-filter: blur(14px);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform-origin: bottom right;
+  animation: confirmMorphExpand 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes notchMorphIn {
+  from {
+    opacity: 0.4;
+    transform: scale(0.72) translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes confirmMorphExpand {
+  from {
+    opacity: 0.3;
+    transform: scale(0.55) translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes aiShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes coreBreathe {
+  0%, 100% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes waveDot {
+  0%, 100% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.15);
+    opacity: 1;
+  }
+}

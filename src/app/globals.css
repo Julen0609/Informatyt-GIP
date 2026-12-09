@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Dark Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1117;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Popover spring motion design */
+@keyframes popoverInBelow {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popoverInAbove {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popoverItemFade {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-popover-below {
+  animation: popoverInBelow 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top center;
+}
+
+.animate-popover-above {
+  animation: popoverInAbove 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-popover-item-1 {
+  animation: popoverItemFade 180ms ease-out 30ms both;
+}
+
+.animate-popover-item-2 {
+  animation: popoverItemFade 200ms ease-out 70ms both;
+}
+
+.animate-popover-item-3 {
+  animation: popoverItemFade 220ms ease-out 110ms both;
+}
+
+/* Statistics Dashboard Motion Design */
+@keyframes statCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes statChartIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-stat-chart-1 {
+  animation: statChartIn 400ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both;
+}
+
+.animate-stat-chart-2 {
+  animation: statChartIn 400ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-stat-stagger-0 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+.animate-stat-stagger-1 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
+}
+.animate-stat-stagger-2 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+.animate-stat-stagger-3 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both;
+}
+.animate-stat-stagger-4 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+.animate-stat-stagger-5 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 330ms both;
+}
+.animate-stat-stagger-6 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+.animate-stat-stagger-7 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 430ms both;
+}
+.animate-stat-stagger-8 {
+  animation: statCardIn 350ms cubic-bezier(0.16, 1, 0.3, 1) 480ms both;
+}
+
+.stat-card-motion {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 220ms ease,
+              opacity 180ms ease;
+}
+
+.stat-card-motion:hover {
+  transform: translateY(-2px);
+}
+
+/* Chart Bars Vertical Grow-up Animation */
+@keyframes barGrowUp {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scaleY(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-bar-grow,
+.chart-in-view .animate-bar-grow {
+  transform-origin: bottom center;
+  animation: barGrowUp 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Donut Chart Entrance Pop on Scroll */
+@keyframes donutPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.80);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-donut-reveal,
+.chart-in-view .animate-donut-reveal {
+  transform-origin: 110px 110px;
+  animation: donutPopIn 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Line / Curve Draw-in on Scroll */
+@keyframes curveDrawIn {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-curve-reveal,
+.chart-in-view .animate-curve-reveal {
+  stroke-dasharray: 1000;
+  animation: curveDrawIn 1050ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes areaFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-area-reveal,
+.chart-in-view .animate-area-reveal {
+  animation: areaFadeIn 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Unlocked Radiation Reveal Effect on Entrance */
+@keyframes radiationUnlockIn {
+  0%, 70% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-radiation-unlock {
+  animation: radiationUnlockIn 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   CHECKBOX MOTION DESIGN & STYLES (UI005)
+   ========================================================================== */
+
+@keyframes checkboxPop {
+  0% {
+    transform: scale(0.72);
+  }
+  65% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkboxRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-checkbox-pop {
+  animation: checkboxPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-checkbox-ripple {
+  animation: checkboxRipple 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sleek Dark Styling for native checkboxes (failsafe fallback across all browsers) */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 5px;
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  cursor: pointer;
+  position: relative;
+  display: inline-grid;
+  place-content: center;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+  vertical-align: middle;
+}
+
+input[type="checkbox"]:hover {
+  border-color: #58a6ff;
+  background-color: #161b22;
+  box-shadow: 0 0 8px rgba(56, 139, 253, 0.25);
+  transform: scale(1.05);
+}
+
+input[type="checkbox"]:active {
+  transform: scale(0.92);
+}
+
+input[type="checkbox"]:focus-visible {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 2px rgba(56, 139, 253, 0.45);
+}
+
+input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #60a5fa;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+  animation: checkboxPop 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.32rem;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+input[type="checkbox"]:indeterminate {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: #60a5fa;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+}
+
+input[type="checkbox"]:indeterminate::before {
+  content: "";
+  width: 0.55rem;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 1px;
+}
+
+/* Client Cards Stagger Wave Entrance on Infinite Scroll */
+@keyframes clientCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-client-card-enter {
+  animation: clientCardEnter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Floating Bulk Actions Bar Slide-Up / Slide-Down Motion */
+@keyframes floatingBarEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(120%) scale(0.95);
+  }
+  70% {
+    transform: translateY(-4px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatingBarExit {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(120%) scale(0.95);
+  }
+}
+
+.animate-floating-bar-enter {
+  animation: floatingBarEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-floating-bar-exit {
+  animation: floatingBarExit 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+

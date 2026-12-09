@@ -1,0 +1,1 @@
+v1.1.2 - Remontée Auto-IA des erreurs serveur/modèle/JSON dans FeedbackWidget.tsx + warning réseau client hors-ligne + séparation images utilisateur (imageUrls) vs capture auto IA (aiScreenshotUrl) dans useNemesIA.ts.

@@ -1,0 +1,9 @@
+{
+  "theme": "obsidian",
+  "cssTheme": "Prism",
+  "enabledCssSnippets": [
+    "inline-code",
+    "hide-doc-metadata"
+  ],
+  "baseFontSize": 16
+}

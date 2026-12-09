@@ -1,0 +1,8 @@
+# FeedbackWidget v1.0.2
+
+## Changements
+- Support des 3 modes d'exécution ADS (`classic` 2 passes par défaut, `agentic` multi-passes, `one_pass` legacy).
+- Flux vocal en 2 passes / agentique : exécution réelle des Master Functions locales et envoi des résultats vers `/api/ai/voice-chat/complete` avant la synthèse vocale finale.
+- Gestion propre des erreurs métier (`isValidationError = true`) via `console.warn` (sans déclencher l'overlay Next.js en mode dev) en mode vocal et texte.
+- Mise à jour de la documentation (`README.md`, `docs/README.md`, `docs/Creation_Fonctions_Maitresses_MCP.md`) pour documenter `isValidationError`, la tolérance vocale (fuzzy matching) et les 3 modes.
+

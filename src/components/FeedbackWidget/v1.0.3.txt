@@ -1,0 +1,8 @@
+# FeedbackWidget v1.0.3
+
+## Changements
+- **Découverte dynamique d'outils RAG (`chercher_outils`) en mode Agentique** : le Tool RAG initial reste très sélectif en mode Agentique (`topK: 5`, `threshold: 0.45`), et si un outil ou getter manque, l'IA peut appeler `chercher_outils({ besoin })` pour ré-interroger le RAG et charger immédiatement les outils manquants au tour suivant.
+- **Getters relationnels (`get_client`, `get_projet`, `get_version`)** ajoutés dans `trackerMasterFunctions.ts` pour permettre à l'IA de parcourir la base de données de façon autonome.
+- **Conscience explicite du mode actif** injectée dans le `systemInstruction` ADS (`one_pass`, `classic` 2 passes, `agentic`).
+- **Documentation mise à jour** (`README.md`, `docs/Architecture_RAG_Embedding_ADS.md`, `docs/Creation_Fonctions_Maitresses_MCP.md`) pour guider la conception des getters et des descriptions d'outils pour le RAG.
+

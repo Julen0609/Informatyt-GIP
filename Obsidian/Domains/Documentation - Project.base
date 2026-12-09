@@ -1,0 +1,85 @@
+filters:
+  and:
+    - file.folder.contains("Documentation")
+    - file.ext == "md"
+    - note.MetaDataBase.domain != ""
+    - note.MetaDataBase.doc_type != ""
+    - note.MetaDataBase.doc_format != ""
+formulas:
+  domain: note.MetaDataBase.domain
+  related_domains: note.MetaDataBase.related_domains
+  all_domains: ([formula.domain, formula.related_domains].flat()).filter(!value.isEmpty()).unique()
+  features: note.MetaDataBase.features
+  doc_type: note.MetaDataBase.doc_type
+  doc_format: note.MetaDataBase.doc_format
+  doc_type_group: if(formula.doc_type == "spec_func", "1 - spec_func", if(formula.doc_type == "spec_tech", "2 - spec_tech", if(formula.doc_type == "arch", "3 - arch", if(formula.doc_type == "design", "4 - design", "9 - other"))))
+properties:
+  file.name:
+    displayName: Document
+  formula.doc_type_group:
+    displayName: Group
+  formula.domain:
+    displayName: Domain
+  formula.related_domains:
+    displayName: Related Domains
+  formula.all_domains:
+    displayName: Domain Filter
+  formula.features:
+    displayName: Features
+  formula.doc_type:
+    displayName: Doc Type
+  formula.doc_format:
+    displayName: Doc Format
+views:
+  - type: table
+    name: By Doc Type
+    groupBy:
+      property: formula.doc_type_group
+      direction: ASC
+    order:
+      - formula.doc_type_group
+      - formula.domain
+      - formula.related_domains
+      - formula.features
+      - formula.doc_format
+      - file.name
+    sort: []
+    columnSize:
+      formula.related_domains: 191
+  - type: table
+    name: By Domain
+    groupBy:
+      property: formula.domain
+      direction: ASC
+    order:
+      - formula.domain
+      - formula.related_domains
+      - formula.features
+      - formula.doc_type_group
+      - formula.doc_type
+      - formula.doc_format
+      - file.name
+  - type: table
+    name: By Format
+    groupBy:
+      property: formula.doc_format
+      direction: ASC
+    order:
+      - formula.doc_format
+      - formula.doc_type_group
+      - formula.domain
+      - formula.related_domains
+      - formula.features
+      - file.name
+  - type: cards
+    name: Cards
+    groupBy:
+      property: formula.doc_type_group
+      direction: ASC
+    order:
+      - formula.doc_type_group
+      - formula.domain
+      - formula.related_domains
+      - formula.features
+      - formula.doc_format
+      - file.name

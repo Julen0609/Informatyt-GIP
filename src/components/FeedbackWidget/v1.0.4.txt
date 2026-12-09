@@ -1,0 +1,10 @@
+# FeedbackWidget v1.0.4
+
+## Changements
+- **Recherche probabiliste par seuil de confiance** (`scoreEntityMatch` / `findBestEntityMatch`, Levenshtein + multi-mots + fusion particules) sur clients, projets et getters dans `trackerMasterFunctions.ts`, avec `isValidationError` et Top candidats sous le seuil `0.45`.
+- **Remontée automatique `[Auto-IA]` en 2 passes / Agentique** : capture d'écran (`captureSoftwareSnapshot`), 25 derniers logs console (`getNemesIALatestLogs`) et stack trace transmis vers `/api/ai/chat/complete` et `/api/ai/voice-chat/complete` sur erreur technique (`!isValidationError`).
+- **Isolation des conversations par projet** (`nemesia_conversation_id_<projectToken>`) et synchronisation bidirectionnelle (`NEMESIA_CONVERSATION_CHANGED`) entre parent et iframe.
+- **Rafraîchissement automatique du chat** (`NEMESIA_REFRESH_MESSAGES`) à l'ouverture de la bulle et après chaque vocal flottant.
+- **Contexte historique dans le RAG (ADS `geminiService.ts`)** : `buildContextualRagQuery` enrichit la requête vectorielle (`filterToolsByRelevance` & `searchKnowledge`) avec le dernier message assistant et la demande précédente utilisateur afin que les réponses courtes (*"Oui, vas-y"*) déclenchent les bons outils/connaissances.
+- **Documentation mise à jour** (`README.md`, `docs/Creation_Fonctions_Maitresses_MCP.md`, `docs/Architecture_RAG_Embedding_ADS.md`) pour le guidage progressif 2 passes, getters et RAG contextuel.
+
